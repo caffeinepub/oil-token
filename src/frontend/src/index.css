@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 1rem;
+    /* OIL Warm Playful Palette — beige/cream + black + amber gold */
+    --background: 0.91 0.04 80;
+    --foreground: 0.14 0.02 60;
+    --card: 0.87 0.04 78;
+    --card-foreground: 0.14 0.02 60;
+    --popover: 0.89 0.04 80;
+    --popover-foreground: 0.14 0.02 60;
+    --primary: 0.78 0.19 65;
+    --primary-foreground: 0.1 0.02 60;
+    --secondary: 0.83 0.05 78;
+    --secondary-foreground: 0.14 0.02 60;
+    --muted: 0.85 0.04 78;
+    --muted-foreground: 0.42 0.04 70;
+    --accent: 0.78 0.19 65;
+    --accent-foreground: 0.1 0.02 60;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.2 0.03 60;
+    --input: 0.8 0.05 78;
+    --ring: 0.78 0.19 65;
+    --chart-1: 0.78 0.19 65;
+    --chart-2: 0.83 0.16 82;
+    --chart-3: 0.6 0.118 184.704;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.645 0.246 16.439;
+    --sidebar: 0.87 0.04 78;
+    --sidebar-foreground: 0.14 0.02 60;
+    --sidebar-primary: 0.78 0.19 65;
+    --sidebar-primary-foreground: 0.1 0.02 60;
+    --sidebar-accent: 0.83 0.05 78;
+    --sidebar-accent-foreground: 0.14 0.02 60;
+    --sidebar-border: 0.2 0.03 60;
+    --sidebar-ring: 0.78 0.19 65;
+
+    /* OIL-specific custom tokens */
+    --oil-gold-start: oklch(0.78 0.19 65);
+    --oil-gold-end: oklch(0.83 0.16 82);
+    --oil-surface: oklch(0.87 0.04 78 / 0.88);
+    --oil-surface-border: oklch(0.2 0.03 60);
+    --oil-text-muted: oklch(0.42 0.04 70);
+    --oil-text-dim: oklch(0.35 0.04 68);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Satoshi", "GeneralSans", system-ui, sans-serif;
+    background-color: oklch(0.91 0.04 80);
+  }
+}
+
+/* OIL gradient utility */
+.oil-gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--oil-gold-start),
+    var(--oil-gold-end)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.oil-gradient-bg {
+  background: linear-gradient(135deg, oklch(0.78 0.19 65), oklch(0.83 0.16 82));
+}
+
+.oil-glass {
+  background: oklch(0.91 0.04 80 / 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid oklch(0.2 0.03 60 / 0.18);
+}
+
+/* Oil drip animation */
+@keyframes oil-drip {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(6px) scale(0.97);
+  }
+  60% {
+    transform: translateY(-3px) scale(1.02);
+  }
+}
+
+@keyframes oil-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 20px oklch(0.78 0.19 65 / 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 40px oklch(0.83 0.16 82 / 0.7));
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+.oil-logo-anim {
+  animation: float 4s ease-in-out infinite, oil-pulse 3s ease-in-out infinite;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+.reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+.reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+.reveal-delay-4 {
+  transition-delay: 0.4s;
+}
